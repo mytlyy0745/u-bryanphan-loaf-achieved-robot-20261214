@@ -284,17 +284,19 @@ capsule(240, 344, 780, 376, 4, WOOD_D, 130)
 capsule(300, 358, 700, 384, 3, WOOD_D, 100)
 ellipse(520, 352, 250, 22, (90, 52, 30), 60)                            # loaf shadow on board
 
-# loaf body: huge, lopsided, sagging right, drooping over the board edge
-ellipse(726, 322, 92, 100, INK, rot=0.28)                               # droop outline
+# loaf body: huge, lopsided, sagging right, drooping well over the board edge
+ellipse(738, 340, 94, 116, INK, rot=0.24)                               # droop outline
+ellipse(766, 434, 48, 46, INK, rot=0.15)                                # stretched drip tip outline
 ellipse(508, 252, 262, 128, INK, rot=0.06)
-ellipse(726, 318, 83, 92, CRUST, rot=0.28)                              # drooping lobe
+ellipse(738, 336, 85, 108, CRUST, rot=0.24)                             # drooping lobe, flopping past the board
+ellipse(766, 432, 40, 39, CRUST, rot=0.15)                              # doughy drip tip
 ellipse(508, 246, 252, 120, CRUST, rot=0.06)
 ellipse(652, 292, 110, 72, CRUST, rot=0.18)                             # bridge: one sagging mass
 ellipse(452, 196, 168, 74, CRUST_L, 150, rot=0.06)                      # top light
-ellipse(700, 268, 56, 42, CRUST_L, 130, rot=0.28)
+ellipse(706, 282, 54, 46, CRUST_L, 130, rot=0.24)
 ellipse(600, 312, 140, 54, CRUST_D, 110, rot=0.10)                      # underside shade
-ellipse(748, 380, 42, 36, CRUST_D, 120)                                 # droop tip shade
-curve([(648, 348), (700, 366), (756, 356)], 6, CRUST_D, 120)            # sag crease
+ellipse(762, 414, 42, 40, CRUST_D, 120)                                 # droop tip shade
+curve([(648, 344), (700, 378), (758, 386)], 6, CRUST_D, 130)            # sag crease where it folds over the board
 # left end smaller / higher (lopsided)
 ellipse(300, 238, 74, 66, CRUST_L, 90, rot=-0.15)
 # scoring slashes (cream, opening up)

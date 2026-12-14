@@ -16,5 +16,5 @@ python3 main.py
 
 Writes `/output/entry.png` (falls back to `./entry.png` if `/output` is not writable).
 
-- Image: 1024×1024 PNG, 99,837 bytes
-- SHA-256: `8de98dbbe8d1d076109594eef4007cb717d1c8bfeebca1ce4682a1a1bb3dcde4`
+- Image: 1024×1024 PNG, 99,885 bytes
+- SHA-256: `13a72fb0eed1451bd7d1f5cb5fd85f7c5f228a299f7117a81640c23a10766e6e`
