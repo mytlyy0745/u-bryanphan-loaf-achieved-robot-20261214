@@ -315,10 +315,20 @@ for _ in range(46):
     s = (s * 1664525 + 1013904223) % 2**32
     d = 0.82 * ((s % 100) / 100.0)
     circle(508 + 240*d*math.cos(ang), 246 + 108*d*math.sin(ang), 4, CRUST_D, 110)
-# steam curls
+# steam curls: soft S-curves (many control points so they read as rising
+# vapour, not zigzag marks), tapering and fading as they climb
 for sx, ph in ((420, 0), (540, 1), (650, 0)):
-    curve([(sx, 108), (sx-26, 78), (sx+24, 48), (sx-6, 16)], 8, (255, 255, 255), 130)
-    curve([(sx, 108), (sx-26, 78), (sx+24, 48), (sx-6, 16)], 4, (255, 255, 255), 170)
+    pts = []
+    for k in range(13):
+        t = k / 12.0
+        pts.append((sx + 22 * math.sin(ph * 1.7 + t * 4.6) * (0.35 + 0.65 * t),
+                    112 - 96 * t))
+    for k in range(len(pts) - 1):
+        t = k / (len(pts) - 2)
+        capsule(pts[k][0], pts[k][1], pts[k+1][0], pts[k+1][1],
+                9 - 4.5 * t, (255, 255, 255), int(105 - 45 * t))
+        capsule(pts[k][0], pts[k][1], pts[k+1][0], pts[k+1][1],
+                4.5 - 2 * t, (255, 255, 255), int(150 - 60 * t))
 
 # ---------- flour dust puffs in the air ----------
 for cx, cy, r, sd in ((252, 470, 40, 73), (786, 500, 46, 79), (180, 620, 34, 83),
